@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <title>Targo Trade</title>
+</head>
+<body style="font-family:sans-serif;padding:20px">
+  <h2>Привет, <span id="name"></span>!</h2>
+  <p>Это моё Telegram-приложение.</p>
+  <script>
+    const tg = Telegram.WebApp;
+    tg.ready();
+    tg.expand();
+    const user = tg.initDataUnsafe.user;
+    document.getElementById("name").textContent = user ? user.first_name : "гость";
+  </script>
+</body>
+</html>
